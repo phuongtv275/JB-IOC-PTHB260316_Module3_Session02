@@ -26,4 +26,12 @@ public class TaskService {
         }
         return taskRepository.save(task);
     }
+
+    public Task updateTask(int id, Task task) {
+        return taskRepository.save(id, task);
+    }
+
+    public Task deleteTaskById(int id) {
+        return taskRepository.deleteById(id);
+    }
 }

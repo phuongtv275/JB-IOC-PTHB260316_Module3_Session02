@@ -3,8 +3,11 @@ package com.example.taskmanagement.controller;
 import com.example.taskmanagement.model.Task;
 import com.example.taskmanagement.service.TaskService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -38,5 +41,21 @@ public class TaskController {
         return createdTask == null
                 ? ResponseEntity.badRequest().build()
                 : ResponseEntity.status(201).body(createdTask);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Task> updateTask(@PathVariable int id, @RequestBody Task task) {
+        Task updatedTask = taskService.updateTask(id, task);
+        return updatedTask == null
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(updatedTask);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTask(@PathVariable int id) {
+        Task deletedTask = taskService.deleteTaskById(id);
+        return deletedTask == null
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.noContent().build();
     }
 }

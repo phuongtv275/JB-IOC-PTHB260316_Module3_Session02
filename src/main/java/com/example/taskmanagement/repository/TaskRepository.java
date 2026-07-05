@@ -26,8 +26,35 @@ public class TaskRepository {
         return tasks;
     }
 
+    public Task findById(int id) {
+        return tasks.stream()
+                .filter(task -> task.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
     public Task save(Task task) {
         tasks.add(task);
+        return task;
+    }
+
+    public Task save(int id, Task task) {
+        Task oldTask = findById(id);
+        if (oldTask == null) {
+            return null;
+        }
+        oldTask.setTitle(task.getTitle());
+        oldTask.setDescription(task.getDescription());
+        oldTask.setPriority(task.getPriority());
+        oldTask.setAssignedTo(task.getAssignedTo());
+        return oldTask;
+    }
+
+    public Task deleteById(int id) {
+        Task task = findById(id);
+        if (task != null) {
+            tasks.remove(task);
+        }
         return task;
     }
 }
