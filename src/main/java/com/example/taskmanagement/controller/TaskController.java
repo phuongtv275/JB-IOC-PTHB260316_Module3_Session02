@@ -2,12 +2,16 @@ package com.example.taskmanagement.controller;
 
 import com.example.taskmanagement.model.Task;
 import com.example.taskmanagement.service.TaskService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
+@RequestMapping("/tasks")
 public class TaskController {
     private final TaskService taskService;
 
@@ -15,8 +19,14 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    @GetMapping("/tasks")
-    public List<Task> findAllTasks() {
-        return taskService.findAllTasks();
+    @GetMapping
+    public ResponseEntity<List<Task>> findAllTasks(@RequestParam(required = false) String search) {
+        List<Task> tasks = taskService.findAllTasks();
+        if (search != null && !search.isBlank()) {
+            tasks = tasks.stream()
+                    .filter(task -> task.getTitle().toLowerCase().contains(search.toLowerCase()))
+                    .toList();
+        }
+        return ResponseEntity.ok(tasks);
     }
 }
