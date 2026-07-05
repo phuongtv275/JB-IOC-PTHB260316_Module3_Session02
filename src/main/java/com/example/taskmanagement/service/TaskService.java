@@ -9,12 +9,21 @@ import java.util.List;
 @Service
 public class TaskService {
     private final TaskRepository taskRepository;
+    private final UserService userService;
 
-    public TaskService(TaskRepository taskRepository) {
+    public TaskService(TaskRepository taskRepository, UserService userService) {
         this.taskRepository = taskRepository;
+        this.userService = userService;
     }
 
     public List<Task> findAllTasks() {
         return taskRepository.findAll();
+    }
+
+    public Task createTask(Task task) {
+        if (userService.findUserById(task.getAssignedTo()) == null) {
+            return null;
+        }
+        return taskRepository.save(task);
     }
 }
