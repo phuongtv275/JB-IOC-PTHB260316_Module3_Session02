@@ -1,0 +1,417 @@
+{
+  "info": {
+    "_postman_id": "3e2be09c-0a56-4ab1-92f5-session02",
+    "name": "Session02 Task Management - Full Endpoint Scenarios",
+    "description": "Bộ test Postman cho toàn bộ endpoint User và Task. Chạy theo thứ tự từ trên xuống để tránh lỗi dữ liệu RAM.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET /users - Lấy toàn bộ user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "GET /users?search=an - Tìm user gần đúng",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users?search=an"
+          }
+        },
+        {
+          "name": "GET /users/1 - Tìm user tồn tại",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/1"
+          }
+        },
+        {
+          "name": "GET /users/9999 - User không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/9999"
+          }
+        },
+        {
+          "name": "POST /users - Tạo user hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 100,\n  \"username\": \"linh\",\n  \"email\": \"linh@example.com\",\n  \"role\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "POST /users - Email không hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 101,\n  \"username\": \"sai_email\",\n  \"email\": \"khong-phai-email\",\n  \"role\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "PUT /users/100 - Cập nhật user tồn tại",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 100,\n  \"username\": \"linh2\",\n  \"email\": \"linh2@example.com\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": "{{baseUrl}}/users/100"
+          }
+        },
+        {
+          "name": "PUT /users/9999 - Cập nhật user không tồn tại",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 9999,\n  \"username\": \"missing\",\n  \"email\": \"missing@example.com\",\n  \"role\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/users/9999"
+          }
+        },
+        {
+          "name": "PATCH /users/100/role - Cập nhật role thành công",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"manager\"\n}"
+            },
+            "url": "{{baseUrl}}/users/100/role"
+          }
+        },
+        {
+          "name": "PATCH /users/100/role - Role trống",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/users/100/role"
+          }
+        },
+        {
+          "name": "PATCH /users/9999/role - User không tồn tại",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"admin\"\n}"
+            },
+            "url": "{{baseUrl}}/users/9999/role"
+          }
+        },
+        {
+          "name": "GET /users/1/tasks - Lấy task của user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/1/tasks"
+          }
+        },
+        {
+          "name": "GET /users/1/tasks?priority=high - Lọc task high của user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/1/tasks?priority=high"
+          }
+        },
+        {
+          "name": "DELETE /users/100 - Xóa user thành công",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/users/100"
+          }
+        },
+        {
+          "name": "DELETE /users/9999 - Xóa user không tồn tại",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/users/9999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "GET /tasks - Lấy toàn bộ task",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "GET /tasks?search=Task1 - Lọc theo title",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks?search=Task1"
+          }
+        },
+        {
+          "name": "GET /tasks?priority=high - Lọc priority high",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks?priority=high"
+          }
+        },
+        {
+          "name": "GET /tasks?search=Task&priority=low - Lọc title và priority",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks?search=Task&priority=low"
+          }
+        },
+        {
+          "name": "POST /tasks - Tạo task hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 200,\n  \"title\": \"Task Postman\",\n  \"description\": \"Tạo bằng Postman\",\n  \"priority\": \"high\",\n  \"status\": \"todo\",\n  \"assignedTo\": 1\n}"
+            },
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "POST /tasks - assignedTo không tồn tại",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 201,\n  \"title\": \"Task Sai User\",\n  \"description\": \"Không tạo được\",\n  \"priority\": \"high\",\n  \"status\": \"todo\",\n  \"assignedTo\": 9999\n}"
+            },
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "POST /tasks - Title trống",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 202,\n  \"title\": \"\",\n  \"description\": \"Sai validation\",\n  \"priority\": \"high\",\n  \"status\": \"todo\",\n  \"assignedTo\": 1\n}"
+            },
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "PUT /tasks/200 - Cập nhật task tồn tại",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 200,\n  \"title\": \"Task Postman Updated\",\n  \"description\": \"Đã cập nhật\",\n  \"priority\": \"low\",\n  \"status\": \"doing\",\n  \"assignedTo\": 1\n}"
+            },
+            "url": "{{baseUrl}}/tasks/200"
+          }
+        },
+        {
+          "name": "PUT /tasks/9999 - Cập nhật task không tồn tại",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 9999,\n  \"title\": \"Không tồn tại\",\n  \"description\": \"Không cập nhật được\",\n  \"priority\": \"low\",\n  \"status\": \"todo\",\n  \"assignedTo\": 1\n}"
+            },
+            "url": "{{baseUrl}}/tasks/9999"
+          }
+        },
+        {
+          "name": "PUT /tasks/200 - assignedTo không tồn tại",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 200,\n  \"title\": \"Sai assignedTo\",\n  \"description\": \"Không cập nhật được\",\n  \"priority\": \"low\",\n  \"status\": \"todo\",\n  \"assignedTo\": 9999\n}"
+            },
+            "url": "{{baseUrl}}/tasks/200"
+          }
+        },
+        {
+          "name": "PATCH /tasks/200/status - Cập nhật status thành công",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}"
+            },
+            "url": "{{baseUrl}}/tasks/200/status"
+          }
+        },
+        {
+          "name": "PATCH /tasks/200/status - Status trống",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/tasks/200/status"
+          }
+        },
+        {
+          "name": "PATCH /tasks/9999/status - Task không tồn tại",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}"
+            },
+            "url": "{{baseUrl}}/tasks/9999/status"
+          }
+        },
+        {
+          "name": "PATCH /tasks/200/assignee/2 - Gắn task cho user thành công",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tasks/200/assignee/2"
+          }
+        },
+        {
+          "name": "PATCH /tasks/9999/assignee/2 - Task không tồn tại",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tasks/9999/assignee/2"
+          }
+        },
+        {
+          "name": "PATCH /tasks/200/assignee/9999 - User không tồn tại",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tasks/200/assignee/9999"
+          }
+        },
+        {
+          "name": "DELETE /tasks/200 - Xóa task thành công",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tasks/200"
+          }
+        },
+        {
+          "name": "DELETE /tasks/9999 - Xóa task không tồn tại",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tasks/9999"
+          }
+        }
+      ]
+    }
+  ]
+}
